@@ -10,9 +10,12 @@
 
 # About
 
-The `dollar-shell` is a micro-library for running shell commands and using them in streams with ease in Node, Deno, Bun. It is a tiny, simple, no dependency package.
+The `dollar-shell` is a micro-library for running shell commands and using them in streams with ease in Node, Deno, Bun. It is a tiny, simple, no dependency package with TypeScript typings.
 
 All streams are created using [web streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API).
+
+The `dollar-shell` package can be used together with [stream-chain](https://npmjs.org/package/stream-chain)
+and [stream-json](https://npmjs.org/package/stream-json) to create efficient pipelines.
 
 # Installation
 
