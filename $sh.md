@@ -1,5 +1,5 @@
 `$sh` is a set of helper functions to run shell-specific commands and/or use them in stream pipelines.
-This function mirrors [$](./$) but runs the command with a shell.
+This function mirrors [`$`](./$) but runs the command with a shell.
 
 # Usage
 
@@ -23,9 +23,9 @@ declare const $sh: ShellImpl;
 ```
 
 The definition for `ShellOptions` can be found in [shell()](./shell). The definition for `Dollar`
-can be found in [$](./$).
+can be found in [`$`](./$).
 
-The rest is identical to [$](./$): `$sh`, `$sh.from`, `$sh.to` and `$sh.io`/`$sh.through`.
+The rest is identical to [`$`](./$): `$sh`, `$sh.from`, `$sh.to` and `$sh.io`/`$sh.through`.
 
 # Examples
 

@@ -1,4 +1,4 @@
-`shell` AKA `sh` is similar to [$$](./$$) but it executes the command in the shell.
+`shell` AKA `sh` is similar to [`$$`](./$$) but it executes the command in the shell.
 
 # Usage
 
@@ -21,7 +21,7 @@ declare const sh = shell;
 ```
 
 The definition for `SpawnOptions` can be found in [spawn()](./spawn). The definition for `Dollar`
-can be found in [$](./$).
+can be found in [`$`](./$).
 
 `shell` AKA `sh` takes an options object that extends the spawn options (see [spawn()](./spawn)) with the following properties:
 

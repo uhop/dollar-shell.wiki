@@ -105,6 +105,7 @@ This function builds a shell command from the given `shell`, `args` and `command
 * `['-c']` on Unix-like systems.
 * `['/d', '/s', '/c']` on Windows for `cmd.exe`.
 * `['-e']` on Windows for `pwsh.exe`/`powershell.exe`.
-  * This flag requires to use the `base64` encoding of the command to side-step escape rules, which is done by `shellEscape()` in this case.
+  * This flag requires to use the `base64` encoding of the `command` to side-step escape rules,
+  which is done by `shellEscape()` in this case. If `'-e'` is not passed, the `command` will be used as is.
 
 `buildShellCommand()` returns an array of strings that can be passed to the [spawn()](./spawn) function.
