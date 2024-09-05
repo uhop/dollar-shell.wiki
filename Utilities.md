@@ -109,3 +109,32 @@ This function builds a shell command from the given `shell`, `args` and `command
   which is done by `shellEscape()` in this case. If `'-e'` is not passed, the `command` will be used as is.
 
 `buildShellCommand()` returns an array of strings that can be passed to the [spawn()](./spawn) function.
+
+## `raw(value)`
+
+This function is used by to bypass the default shell escaping rules and pass the value as is
+in template strings:
+
+```js
+import {$sh, raw} from 'dollar-shell';
+
+const $cmd = $sh({stdout: 'inherit', stderr: 'inherit'});
+
+await $cmd`echo ${raw('"hello"')}`;
+```
+
+## `winCmdEscape(value)`
+
+This function is used by to escape the given value for Windows `cmd.exe`.
+
+Internally Windows keeps arguments as a string and it is up to individual applications to interpret/parse it.
+In some cases the default shell escaping rules are not enough, so this function can be used to escape it
+differently:
+
+```js
+import {$sh, winCmdEscape} from 'dollar-shell';
+
+const $cmd = $sh({stdout: 'inherit', stderr: 'inherit'});
+
+await $cmd`echo ${winCmdEscape('"hello"')}`;
+```

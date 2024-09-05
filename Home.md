@@ -44,8 +44,17 @@ The package exports the following names:
 * [spawn()](./spawn) &mdash; spawns a process with advanced ways to configure and control it.
 * [`$$`](./$$) &mdash; spawns a process using a template string based on `spawn()`.
 * [shell](./shell) AKA `sh` &mdash; a helper to spawn a shell command using a template string.
-* Various internal utilities: [cwd()](Utilities#cwd), [currentExecPath()](./Utilities#currentexecpath),
-  [runFileArgs](./Utilities#runfileargs), [shellEscape()](./Utilities#shellescapevalue-options),
-  [currentShellPath()](./Utilities#currentshellpath), [buildShellCommand()](./Utilities#buildshellcommandshell-args-command).
+* Various internal utilities:
+  * Template string helpers:
+    * [raw()](./Utilities#rawvalue)
+    * [winCmdEscape()](./Utilities#wincmdescapevalue)
+  * `spawn()` and shell helpers:
+    * [cwd()](./Utilities#cwd)
+    * [currentExecPath()](./Utilities#currentexecpath)
+    * [runFileArgs](./Utilities#runfileargs)
+    * [shellEscape()](./Utilities#shellescapevalue-options)
+    * [currentShellPath()](./Utilities#currentshellpath)
+  * Shell command builders:
+    * [buildShellCommand()](./Utilities#buildshellcommandshell-args-command)
 
 `$` is used as the default export.
