@@ -138,3 +138,8 @@ const $cmd = $sh({stdout: 'inherit', stderr: 'inherit'});
 
 await $cmd`echo ${winCmdEscape('"hello"')}`;
 ```
+
+Backgrounders:
+
+* `cmd.exe`: [How-to: Escape Characters, Delimiters and Quotes at the Windows command line](https://ss64.com/nt/syntax-esc.html)
+* PowerShell: [How-to: Escape characters, Delimiters and Quotes](https://ss64.com/ps/syntax-esc.html)
