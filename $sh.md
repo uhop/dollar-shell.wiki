@@ -23,7 +23,7 @@ declare const $sh: ShellImpl;
 ```
 
 The definition for `ShellOptions` can be found in [shell()](./shell). The definition for `Dollar`
-can be found in [`$`](./$).
+can be found in [`$$`](./$$).
 
 The rest is identical to [`$`](./$): `$sh`, `$sh.from`, `$sh.to` and `$sh.io`/`$sh.through`.
 
