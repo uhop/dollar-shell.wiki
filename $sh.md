@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-next-line first-line-heading -->
 `$sh` is a set of helper functions to run shell-specific commands and/or use them in stream pipelines.
 This function mirrors [`$`](./$) but runs the command with a shell.
 

@@ -1,3 +1,4 @@
+<!-- markdownlint-disable single-title -->
 # Dashboard
 
 [![Node.js CI][node-ci-img]][node-ci-url]

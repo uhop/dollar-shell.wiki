@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-next-line first-line-heading -->
 Spawn a process with advanced ways to configure and control it.
 
 # Usage
@@ -32,11 +33,14 @@ interface Subprocess<R = string> {
   readonly stdin: WritableStream<R> | null;
   readonly stdout: ReadableStream<R> | null;
   readonly stderr: ReadableStream<R> | null;
+  readonly asDuplex: DuplexPair<R>;
   kill(): void;
 }
 
 declare function spawn(command: string[], options?: SpawnOptions): Subprocess;
 ```
+
+`DuplexPair` is defined in [`$`](./$).
 
 Arguments:
 
@@ -44,9 +48,9 @@ Arguments:
 * `options` &mdash; an optional object with options to configure the process:
   * `cwd` &mdash; the optional current working directory as a string. Defaults to `process.cwd()`.
   * `env` &mdash; the optional environment variables as an object (key-value pairs). Defaults to `process.env`.
-  * `stdin` &mdash; the optional source stream. Defaults to `null`.
-  * `stdout` &mdash; the optional destination stream. Defaults to `null`.
-  * `stderr` &mdash; the optional destination stream. Defaults to `null`.
+  * `stdin` &mdash; the optional source stream state. Defaults to `null`.
+  * `stdout` &mdash; the optional destination stream state. Defaults to `null`.
+  * `stderr` &mdash; the optional destination stream state. Defaults to `null`.
 
 `stdin`, `stdout` and `stderr` can be a string (one of `'inherit'`, `'ignore'`, `'pipe'` or `'piped'`)
 or `null`. The latter is equivalent to `'ignore'`. `'piped'` is an alias of `'pipe'`:
@@ -68,6 +72,8 @@ Returns a sub-process object with the following properties:
 * `stdin` &mdash; the source stream of the process if `options.stdin` was `'pipe'`. It is `null` otherwise.
 * `stdout` &mdash; the destination stream of the process if `options.stdout` was `'pipe'`. It is `null` otherwise.
 * `stderr` &mdash; the destination stream of the process if `options.stderr` was `'pipe'`. It is `null` otherwise.
+* `asDuplex` &mdash; returns a duplex stream that can be used to pipe the input and output.
+  It is defined as `{readable: this.stdout, writable: this.stdin}`.
 * `kill()` &mdash; kills the process. `killed` will be `true` as soon as the process has been killed. It can be used to pipe the input and output. See `spawn()`'s `stdin` and `stdout` above for more details.
 
 **Important:** all streams are exposed as [web streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API).

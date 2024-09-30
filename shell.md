@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-next-line first-line-heading -->
 `shell` AKA `sh` is similar to [`$$`](./$$) but it executes the command in the shell.
 
 # Usage
@@ -34,6 +35,8 @@ Otherwise it is `cmd.exe`.
   * On Unix-like systems it defaults to `['-c']`.
   * On Windows it defaults to `['/d', '/s', '/c']` for `cmd.exe`
 or `['-e']` for `pwsh.exe` or `powershell.exe`.
+
+It returns a `Subprocess` object as defined by [spawn()](./spawn).
 
 # Examples
 

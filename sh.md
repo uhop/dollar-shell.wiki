@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-next-line first-line-heading -->
 `sh` is an alias of [shell](./shell).
 
 # Usage

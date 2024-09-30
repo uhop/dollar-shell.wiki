@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-next-line first-line-heading -->
 This page documents miscellaneous utilities that are used by the `dollar-shell` package.
 In most cases they are used in the `dollar-shell` package itself and unlikely to be used
 elsewhere.
@@ -79,8 +80,6 @@ On Unix-like systems it escapes strings using single quotes.
 
 On Windows if `cmd.exe` is detected, it escapes arguments using rules described in
 [How-to: Escape Characters, Delimiters and Quotes at the Windows command line](https://ss64.com/nt/syntax-esc.html). Other shells are not escaped and should be escaped manually.
-
-https://blogs.msdn.microsoft.com/twistylittlepassagesallalike/2011/04/23/everyone-quotes-command-line-arguments-the-wrong-way/
 
 ## `currentShellPath()`
 
