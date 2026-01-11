@@ -1,4 +1,5 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
+
 This page documents miscellaneous utilities that are used by the `dollar-shell` package.
 In most cases they are used in the `dollar-shell` package itself and unlikely to be used
 elsewhere.
@@ -57,11 +58,11 @@ to run a JavaScript/TypeScript file.
 This array of strings contains the arguments passed to the current JS/TS interpreter by default.
 Current values:
 
-| Runtime | Value |
-|---------|-------|
-| Node | `[]` |
-| Deno | `['run']` |
-| Bun | `['run']` |
+| Runtime | Value     |
+| ------- | --------- |
+| Node    | `[]`      |
+| Deno    | `['run']` |
+| Bun     | `['run']` |
 
 **Notes:** usually Deno requires that permissions were explicitly granted. It is done with
 various flags, such as `--allow-read`, `--allow-write`, etc. While it is possible to specify
@@ -95,17 +96,17 @@ it returns `cmd.exe`.
 
 This function builds a shell command from the given `shell`, `args` and `command`:
 
-* `shell` is the path to the shell executable as a string or `undefined`. Defaults to `currentShellPath()`.
-* `args` is an array of strings or `undefined`. Defaults to shell-specific arguments described below.
-* `command` is the shell command as a string.
+- `shell` is the path to the shell executable as a string or `undefined`. Defaults to `currentShellPath()`.
+- `args` is an array of strings or `undefined`. Defaults to shell-specific arguments described below.
+- `command` is the shell command as a string.
 
 `args` defaults to:
 
-* `['-c']` on Unix-like systems.
-* `['/d', '/s', '/c']` on Windows for `cmd.exe`.
-* `['-e']` on Windows for `pwsh.exe`/`powershell.exe`.
-  * This flag requires to use the `base64` encoding of the `command` to side-step escape rules,
-  which is done by `shellEscape()` in this case. If `'-e'` is not passed, the `command` will be used as is.
+- `['-c']` on Unix-like systems.
+- `['/d', '/s', '/c']` on Windows for `cmd.exe`.
+- `['-e']` on Windows for `pwsh.exe`/`powershell.exe`.
+  - This flag requires to use the `base64` encoding of the `command` to side-step escape rules,
+    which is done by `shellEscape()` in this case. If `'-e'` is not passed, the `command` will be used as is.
 
 `buildShellCommand()` returns an array of strings that can be passed to the [spawn()](./spawn) function.
 
@@ -140,5 +141,5 @@ await $cmd`echo ${winCmdEscape('"hello"')}`;
 
 Backgrounders:
 
-* `cmd.exe`: [How-to: Escape Characters, Delimiters and Quotes at the Windows command line](https://ss64.com/nt/syntax-esc.html)
-* PowerShell: [How-to: Escape characters, Delimiters and Quotes](https://ss64.com/ps/syntax-esc.html)
+- `cmd.exe`: [How-to: Escape Characters, Delimiters and Quotes at the Windows command line](https://ss64.com/nt/syntax-esc.html)
+- PowerShell: [How-to: Escape characters, Delimiters and Quotes](https://ss64.com/ps/syntax-esc.html)

@@ -1,4 +1,5 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
+
 `shell` AKA `sh` is similar to [`$$`](./$$) but it executes the command in the shell.
 
 # Usage
@@ -26,15 +27,15 @@ can be found in [`$`](./$).
 
 `shell` AKA `sh` takes an options object that extends the spawn options (see [spawn()](./spawn)) with the following properties:
 
-* `shellPath` &mdash; the path to the shell.
-  * On Unix-like systems it defaults to the value of
-the `SHELL` environment variable if specified. Otherwise it is `'/bin/sh'` or `'/system/bin/sh'` on Android.
-  * On Windows it defaults to the value of the `ComSpec` environment variable if specified.
-Otherwise it is `cmd.exe`.
-* `shellArgs` &mdash; an array of strings that are passed to the shell as arguments.
-  * On Unix-like systems it defaults to `['-c']`.
-  * On Windows it defaults to `['/d', '/s', '/c']` for `cmd.exe`
-or `['-e']` for `pwsh.exe` or `powershell.exe`.
+- `shellPath` &mdash; the path to the shell.
+  - On Unix-like systems it defaults to the value of
+    the `SHELL` environment variable if specified. Otherwise it is `'/bin/sh'` or `'/system/bin/sh'` on Android.
+  - On Windows it defaults to the value of the `ComSpec` environment variable if specified.
+    Otherwise it is `cmd.exe`.
+- `shellArgs` &mdash; an array of strings that are passed to the shell as arguments.
+  - On Unix-like systems it defaults to `['-c']`.
+  - On Windows it defaults to `['/d', '/s', '/c']` for `cmd.exe`
+    or `['-e']` for `pwsh.exe` or `powershell.exe`.
 
 It returns a `Subprocess` object as defined by [spawn()](./spawn).
 

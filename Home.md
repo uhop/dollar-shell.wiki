@@ -1,13 +1,14 @@
 <!-- markdownlint-disable single-title -->
+
 # Dashboard
 
 [![Node.js CI][node-ci-img]][node-ci-url]
 [![NPM version][npm-img]][npm-url]
 
-[npm-img]:      https://img.shields.io/npm/v/dollar-shell.svg
-[npm-url]:      https://npmjs.org/package/dollar-shell
-[node-ci-img]:  https://github.com/uhop/dollar-shell/actions/workflows/tests.yml/badge.svg
-[node-ci-url]:  https://github.com/uhop/dollar-shell/actions/workflows/tests.yml
+[npm-img]: https://img.shields.io/npm/v/dollar-shell.svg
+[npm-url]: https://npmjs.org/package/dollar-shell
+[node-ci-img]: https://github.com/uhop/dollar-shell/actions/workflows/tests.yml/badge.svg
+[node-ci-url]: https://github.com/uhop/dollar-shell/actions/workflows/tests.yml
 
 # About
 
@@ -34,28 +35,28 @@ import $, {$sh} from 'dollar-shell';
 
 The package exports the following names:
 
-* [`$`](./$) &mdash; spawns a process using a template string. It includes the following helpers, which all spawn a process using a template string:
-  * `$.from` &mdash; returns its `stdout` as a source stream.
-  * `$.to` &mdash; returns its `stdin` as a sink stream.
-  * `$.io` AKA `$.through` &mdash; returns a readable/writeable pair, which can be used as a transformation step in a pipeline.
-* [`$sh`](./$sh) &mdash; spawns a shell process using a template string. It includes the following helpers, which all spawn a shell process using a template string:
-  * `$sh.from` &mdash; returns its `stdout` as a source stream.
-  * `$sh.to` &mdash; returns its `stdin` as a sink stream.
-  * `$sh.io` AKA `$sh.through` &mdash; returns a readable/writeable pair, which can be used as a transformation step in a pipeline.
-* [spawn()](./spawn) &mdash; spawns a process with advanced ways to configure and control it.
-* [`$$`](./$$) &mdash; spawns a process using a template string based on `spawn()`.
-* [shell](./shell) AKA `sh` &mdash; a helper to spawn a shell command using a template string.
-* Various internal utilities:
-  * Template string helpers:
-    * [raw()](./Utilities#rawvalue)
-    * [winCmdEscape()](./Utilities#wincmdescapevalue)
-  * `spawn()` and shell helpers:
-    * [cwd()](./Utilities#cwd)
-    * [currentExecPath()](./Utilities#currentexecpath)
-    * [runFileArgs](./Utilities#runfileargs)
-    * [shellEscape()](./Utilities#shellescapevalue-options)
-    * [currentShellPath()](./Utilities#currentshellpath)
-  * Shell command builders:
-    * [buildShellCommand()](./Utilities#buildshellcommandshell-args-command)
+- [`$`](./$) &mdash; spawns a process using a template string. It includes the following helpers, which all spawn a process using a template string:
+  - `$.from` &mdash; returns its `stdout` as a source stream.
+  - `$.to` &mdash; returns its `stdin` as a sink stream.
+  - `$.io` AKA `$.through` &mdash; returns a readable/writeable pair, which can be used as a transformation step in a pipeline.
+- [`$sh`](./$sh) &mdash; spawns a shell process using a template string. It includes the following helpers, which all spawn a shell process using a template string:
+  - `$sh.from` &mdash; returns its `stdout` as a source stream.
+  - `$sh.to` &mdash; returns its `stdin` as a sink stream.
+  - `$sh.io` AKA `$sh.through` &mdash; returns a readable/writeable pair, which can be used as a transformation step in a pipeline.
+- [spawn()](./spawn) &mdash; spawns a process with advanced ways to configure and control it.
+- [`$$`](./$$) &mdash; spawns a process using a template string based on `spawn()`.
+- [shell](./shell) AKA `sh` &mdash; a helper to spawn a shell command using a template string.
+- Various internal utilities:
+  - Template string helpers:
+    - [raw()](./Utilities#rawvalue)
+    - [winCmdEscape()](./Utilities#wincmdescapevalue)
+  - `spawn()` and shell helpers:
+    - [cwd()](./Utilities#cwd)
+    - [currentExecPath()](./Utilities#currentexecpath)
+    - [runFileArgs](./Utilities#runfileargs)
+    - [shellEscape()](./Utilities#shellescapevalue-options)
+    - [currentShellPath()](./Utilities#currentshellpath)
+  - Shell command builders:
+    - [buildShellCommand()](./Utilities#buildshellcommandshell-args-command)
 
 `$` is used as the default export.
