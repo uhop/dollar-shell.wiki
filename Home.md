@@ -62,3 +62,13 @@ The package exports the following names:
     - [buildShellCommand()](./Utilities#buildshellcommandshell-args-command)
 
 `$` is used as the default export.
+
+# For AI Agents
+
+This package includes files to help AI coding agents and LLMs:
+
+- [AGENTS.md](https://github.com/uhop/dollar-shell/blob/main/AGENTS.md): Quick-start instructions, architecture, and key patterns
+- [llms.txt](https://github.com/uhop/dollar-shell/blob/main/llms.txt): Concise overview following the [llms.txt standard](https://llmstxt.org/)
+- [llms-full.txt](https://github.com/uhop/dollar-shell/blob/main/llms-full.txt): Self-contained complete API reference
+
+These files are included in the npm package.
