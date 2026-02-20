@@ -14,7 +14,7 @@ import {$sh} from 'dollar-shell';
 The TypeScript declaration:
 
 ```ts
-interface ShellImpl<R = string> extends Dollar<
+interface ShellImpl<R = any> extends Dollar<
   Promise<DollarResult>,
   ShellOptions
 > {

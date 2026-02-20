@@ -23,7 +23,7 @@ interface SpawnOptions {
   stderr?: SpawnStreamState;
 }
 
-interface Subprocess<R = string> {
+interface Subprocess<R = any> {
   readonly command: string[];
   readonly options: SpawnOptions | undefined;
   readonly exited: Promise<number>;

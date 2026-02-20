@@ -50,6 +50,8 @@ The package exports the following names:
   - Template string helpers:
     - [raw()](./Utilities#rawvalue)
     - [winCmdEscape()](./Utilities#wincmdescapevalue)
+  - Platform detection:
+    - [isWindows](./Utilities#iswindows)
   - `spawn()` and shell helpers:
     - [cwd()](./Utilities#cwd)
     - [currentExecPath()](./Utilities#currentexecpath)

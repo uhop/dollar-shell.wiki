@@ -8,6 +8,7 @@ elsewhere.
 
 ```js
 import {
+  isWindows,
   cwd,
   currentExecPath,
   runFileArgs,
@@ -22,6 +23,8 @@ import {
 The TypeScript declaration:
 
 ```ts
+declare const isWindows: boolean;
+
 declare function cwd(): string;
 declare function currentExecPath(): string;
 declare const runFileArgs: string[];
@@ -42,6 +45,10 @@ declare function buildShellCommand(
   command: string
 ): string[];
 ```
+
+## `isWindows`
+
+This boolean constant is `true` if the current platform is Windows and `false` otherwise.
 
 ## `cwd()`
 
@@ -104,9 +111,8 @@ This function builds a shell command from the given `shell`, `args` and `command
 
 - `['-c']` on Unix-like systems.
 - `['/d', '/s', '/c']` on Windows for `cmd.exe`.
-- `['-e']` on Windows for `pwsh.exe`/`powershell.exe`.
-  - This flag requires to use the `base64` encoding of the `command` to side-step escape rules,
-    which is done by `shellEscape()` in this case. If `'-e'` is not passed, the `command` will be used as is.
+- `['-c']` on Windows for `pwsh.exe`/`powershell.exe`.
+  - If `'-e'` is passed instead, the `command` will be `base64`-encoded to side-step escape rules.
 
 `buildShellCommand()` returns an array of strings that can be passed to the [spawn()](./spawn) function.
 

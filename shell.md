@@ -35,7 +35,7 @@ can be found in [`$`](./$).
 - `shellArgs` &mdash; an array of strings that are passed to the shell as arguments.
   - On Unix-like systems it defaults to `['-c']`.
   - On Windows it defaults to `['/d', '/s', '/c']` for `cmd.exe`
-    or `['-e']` for `pwsh.exe` or `powershell.exe`.
+    or `['-c']` for `pwsh.exe` or `powershell.exe`.
 
 It returns a `Subprocess` object as defined by [spawn()](./spawn).
 
