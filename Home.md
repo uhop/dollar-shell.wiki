@@ -65,10 +65,12 @@ The package exports the following names:
 
 # For AI Agents
 
-This package includes files to help AI coding agents and LLMs:
+This package includes files to help AI coding agents and LLMs find, understand, and use it:
 
-- [AGENTS.md](https://github.com/uhop/dollar-shell/blob/main/AGENTS.md): Quick-start instructions, architecture, and key patterns
+- [AGENTS.md](https://github.com/uhop/dollar-shell/blob/main/AGENTS.md): Project conventions, architecture, commands, and coding guidelines
+- [CLAUDE.md](https://github.com/uhop/dollar-shell/blob/main/CLAUDE.md): Claude Code instructions (redirects to AGENTS.md)
+- [CONTRIBUTING.md](https://github.com/uhop/dollar-shell/blob/main/CONTRIBUTING.md): Contribution guidelines for humans and AI agents
 - [llms.txt](https://github.com/uhop/dollar-shell/blob/main/llms.txt): Concise overview following the [llms.txt standard](https://llmstxt.org/)
 - [llms-full.txt](https://github.com/uhop/dollar-shell/blob/main/llms-full.txt): Self-contained complete API reference
 
-These files are included in the npm package.
+All files are included in the npm package.
