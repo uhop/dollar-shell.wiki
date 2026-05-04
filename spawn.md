@@ -77,7 +77,7 @@ Returns a sub-process object with the following properties:
   It is defined as `{readable: this.stdout, writable: this.stdin}`.
 - `kill()` &mdash; kills the process. `killed` will be `true` as soon as the process has been killed. It can be used to pipe the input and output. See `spawn()`'s `stdin` and `stdout` above for more details.
 
-**Important:** all streams are exposed as [web streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API).
+**Important:** all streams are exposed as [web streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API). For the (small) ways Node, Bun, and Deno differ — notably BYOB reader support — see [Cross-runtime notes](./Cross-runtime-notes).
 
 # Examples
 
