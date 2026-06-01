@@ -28,7 +28,7 @@ npm i --save dollar-shell
 # Usage
 
 ```js
-import $, {$sh} from 'dollar-shell';
+import {$, $sh} from 'dollar-shell';
 ```
 
 # Docs
@@ -73,4 +73,4 @@ This package includes files to help AI coding agents and LLMs find, understand, 
 - [llms.txt](https://github.com/uhop/dollar-shell/blob/main/llms.txt): Concise overview following the [llms.txt standard](https://llmstxt.org/)
 - [llms-full.txt](https://github.com/uhop/dollar-shell/blob/main/llms-full.txt): Self-contained complete API reference
 
-All files are included in the npm package.
+`llms.txt` and `llms-full.txt` ship inside the npm package so AI tools can read them straight from `node_modules`. `AGENTS.md` and `CLAUDE.md` are authoring-side docs kept in the repository.
