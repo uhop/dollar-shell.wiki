@@ -21,12 +21,7 @@ Everything is identical to the main [`dollar-shell`](./Home) API — [`$`](./$),
 The single difference is the stream type on the sub-process object:
 
 ```ts
-import type {Readable, Writable} from 'node:stream';
-
-interface DuplexPair {
-  readable: Readable;
-  writable: Writable;
-}
+import type {Readable, Writable, Duplex} from 'node:stream';
 
 interface Subprocess {
   readonly command: string[];
@@ -39,12 +34,12 @@ interface Subprocess {
   readonly stdin: Writable | null; // a Node Writable (was a WritableStream)
   readonly stdout: Readable | null; // a Node Readable (was a ReadableStream)
   readonly stderr: Readable | null; // a Node Readable (was a ReadableStream)
-  readonly asDuplex: DuplexPair;
+  readonly asDuplex: Duplex;
   kill(): void;
 }
 ```
 
-Correspondingly, `$.from` / `$sh.from` return a Node `Readable`, `$.to` / `$sh.to` return a Node `Writable`, and `$.io`/`$.through` (and the `$sh` equivalents) return a `{readable, writable}` pair of Node streams.
+Correspondingly, `$.from` / `$sh.from` return a Node `Readable`, `$.to` / `$sh.to` return a Node `Writable`, and `$.io`/`$.through` (and the `$sh` equivalents) return a Node `Duplex` — so a process drops straight into a `.pipe()` chain or `stream.pipeline()` as a transform step. (On the main, web-streams entry these return a `{readable, writable}` pair, the shape `ReadableStream.pipeThrough()` consumes.)
 
 `SpawnOptions`, `ShellOptions`, `DollarResult`, and the rest of the non-stream types are exactly the same as the main entry. The TypeScript declarations live in `src/node/index.d.ts`.
 
@@ -67,6 +62,19 @@ import {$} from 'dollar-shell/node';
 const lines = $.from`ls -l`;
 lines.setEncoding('utf8');
 for await (const chunk of lines) process.stdout.write(chunk);
+```
+
+```js
+import {$} from 'dollar-shell/node';
+import {pipeline} from 'node:stream/promises';
+import {createReadStream, createWriteStream} from 'node:fs';
+
+// `$.io` is a Node Duplex, so it slots into a pipeline as a transform step.
+await pipeline(
+  createReadStream('in.txt'),
+  $.io`grep error`,
+  createWriteStream('out.txt')
+);
 ```
 
 # See also
