@@ -63,6 +63,8 @@ The package exports the following names:
 
 `$` is used as the default export.
 
+For **Node streams** instead of web streams, import from [`dollar-shell/node`](./Node-streams) — the same API with Node `Readable`/`Writable` on `stdin`/`stdout`/`stderr`.
+
 # For AI Agents
 
 This package includes files to help AI coding agents and LLMs find, understand, and use it:
