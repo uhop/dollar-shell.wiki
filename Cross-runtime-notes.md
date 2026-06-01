@@ -37,3 +37,30 @@ For `sp.stdin` (the `WritableStream` you get when `options.stdin: 'pipe'`):
 If you write code that uses `getReader({mode: 'byob'})` and intends to be cross-runtime, **avoid relying on it** — feature-detect with `try` / `catch` around `getReader({mode: 'byob'})` and fall back to the default reader when it throws. For the overwhelming majority of use cases (stream consumption, pipelines, `tee`, `pipeTo`, `Response(...).text()`), the default reader is what you want anyway.
 
 This is the only Web Streams divergence currently known. If you find another, please [open an issue](https://github.com/uhop/dollar-shell/issues).
+
+## Forcing the Node backend
+
+By default each runtime uses its own backend &mdash; `Deno.Command` on Deno, `Bun.spawn` on Bun, and `node:child_process` on Node. You can force **every** runtime to use the Node backend instead, so Bun and Deno run on their Node compatibility layer:
+
+- **Environment variable:** set `DSH_FORCE_NODE` to any value except `''`, `0`, or `false` (e.g. `DSH_FORCE_NODE=1`).
+- **In-process:** set `globalThis.DSH_FORCE_NODE = true` **before importing** `dollar-shell`.
+
+The backend is selected once, when the module is first imported, so the in-process flag has to be set before the `import`:
+
+```js
+globalThis.DSH_FORCE_NODE = true;
+const {$} = await import('dollar-shell');
+
+await $`echo hello`;
+```
+
+Why you might want this:
+
+- **Sidestep a runtime-specific quirk** &mdash; for example, Bun intermittently drops the final chunk of a child process's piped output when it is read as a Web Stream; the Node backend (consumed through Node streams) delivers it reliably.
+- **Standardize on one implementation** across runtimes for easier reasoning and reproducibility.
+
+Notes:
+
+- Bun and Deno must support the `node:child_process` / `node:stream` APIs the Node backend relies on &mdash; they do, through their Node compatibility layers. Process spawning still needs the usual permissions (e.g. Deno's `--allow-run`).
+- On Deno, reading the `DSH_FORCE_NODE` environment variable requires `--allow-env`. Without it, use the `globalThis` flag instead &mdash; importing `dollar-shell` never triggers a permission prompt.
+- Forcing the Node backend on Deno also turns `sp.stdout` into a regular (non-byte) `ReadableStream`, so [BYOB readers](#the-one-place-runtimes-diverge-byob-readers) stop working there &mdash; the Node backend carries the same BYOB limitation as Node itself.
