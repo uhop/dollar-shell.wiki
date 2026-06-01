@@ -40,27 +40,33 @@ This is the only Web Streams divergence currently known. If you find another, pl
 
 ## Forcing the Node backend
 
-By default each runtime uses its own backend &mdash; `Deno.Command` on Deno, `Bun.spawn` on Bun, and `node:child_process` on Node. You can force **every** runtime to use the Node backend instead, so Bun and Deno run on their Node compatibility layer:
+By default each runtime uses its own backend &mdash; `Deno.Command` on Deno, `Bun.spawn` on Bun, and `node:child_process` on Node. You can force **every** runtime to use the Node backend instead (so Bun and Deno run on their Node compatibility layer), which is handy to sidestep a runtime-specific quirk &mdash; for example, Bun intermittently drops the final chunk of a child process's piped output when it is read as a Web Stream, while the Node backend (consumed through Node streams) delivers it reliably.
 
-- **Environment variable:** set `DSH_FORCE_NODE` to any value except `''`, `0`, or `false` (e.g. `DSH_FORCE_NODE=1`).
-- **In-process:** set `globalThis.DSH_FORCE_NODE = true` **before importing** `dollar-shell`.
+### `DSH_FORCE_NODE` environment variable (recommended)
 
-The backend is selected once, when the module is first imported, so the in-process flag has to be set before the `import`:
+Set `DSH_FORCE_NODE` to any value except `''`, `0`, or `false`:
+
+```bash
+DSH_FORCE_NODE=1 node app.js
+```
+
+dollar-shell's `env` option defaults to `process.env`, so spawned child processes inherit the variable. The environment variable therefore forces the Node backend for the **whole process tree** &mdash; this process and every dollar-shell child it spawns. For a build script or a wrapper that shells out to other dollar-shell programs, that tree-wide consistency is usually what you want.
+
+### `globalThis.DSH_FORCE_NODE` (force only this process)
+
+If you want to force the backend for **only the current process** &mdash; without the variable leaking into the children it spawns &mdash; set the in-process flag instead. It is process-local and never crosses the spawn boundary:
 
 ```js
 globalThis.DSH_FORCE_NODE = true;
-const {$} = await import('dollar-shell');
+const {$} = await import('dollar-shell'); // dynamic import: the flag must be set before the module loads
 
-await $`echo hello`;
+await $`bun run worker.js`; // worker.js does NOT inherit the flag; its dollar-shell stays on Bun
 ```
 
-Why you might want this:
-
-- **Sidestep a runtime-specific quirk** &mdash; for example, Bun intermittently drops the final chunk of a child process's piped output when it is read as a Web Stream; the Node backend (consumed through Node streams) delivers it reliably.
-- **Standardize on one implementation** across runtimes for easier reasoning and reproducibility.
+The backend is selected once, when the module is first imported, so the flag has to be set **before** the `import` &mdash; which means a dynamic `import()`, since a static `import` is evaluated before any of your code runs. (Setting `process.env.DSH_FORCE_NODE` in-process and deleting it again after the import works too, but the `globalThis` flag is cleaner and, on Deno, needs no `--allow-env`.)
 
 Notes:
 
 - Bun and Deno must support the `node:child_process` / `node:stream` APIs the Node backend relies on &mdash; they do, through their Node compatibility layers. Process spawning still needs the usual permissions (e.g. Deno's `--allow-run`).
-- On Deno, reading the `DSH_FORCE_NODE` environment variable requires `--allow-env`. Without it, use the `globalThis` flag instead &mdash; importing `dollar-shell` never triggers a permission prompt.
+- On Deno, **reading** `DSH_FORCE_NODE` requires `--allow-env` (the read is permission-guarded, so a plain import never prompts); **writing** `process.env` / `Deno.env.set` in-process also needs `--allow-env`, whereas the `globalThis` flag needs no permission.
 - Forcing the Node backend on Deno also turns `sp.stdout` into a regular (non-byte) `ReadableStream`, so [BYOB readers](#the-one-place-runtimes-diverge-byob-readers) stop working there &mdash; the Node backend carries the same BYOB limitation as Node itself.
