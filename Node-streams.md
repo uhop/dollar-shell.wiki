@@ -12,7 +12,7 @@ import {$, $$, $sh, shell, sh, spawn} from 'dollar-shell/node';
 
 `$` is the default export, so `import $ from 'dollar-shell/node'` works too.
 
-The entry always uses the Node backend (`node:child_process`). On Bun and Deno it runs through their Node compatibility layer, so it works there as well — process spawning still needs the usual permissions (e.g., Deno's `--allow-run`).
+The entry always spawns through the Node backend (`node:child_process`). On Bun and Deno it runs through their Node compatibility layer, so it works there as well — process spawning still needs the usual permissions (e.g., Deno's `--allow-run`). Only the spawn mechanism is Node's: the runtime that executes your scripts and how dollar-shell re-launches it stay native (a child of Bun/Deno is still `bun run …` / `deno run …`), exactly as with the [`DSH_FORCE_NODE`](./Cross-runtime-notes#forcing-the-node-backend) flag.
 
 # Docs
 

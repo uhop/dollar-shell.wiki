@@ -2,6 +2,12 @@
 
 This is the long-form release history for `dollar-shell`. The [README](https://github.com/uhop/dollar-shell#release-history) carries a short summary of the most memorable items per release; this page goes into the detail that doesn't fit there — internal changes, calibration notes, related wiki / repository changes, and credits.
 
+## 1.2.1 (2026-06-01)
+
+**Bugfix: `DSH_FORCE_NODE` (and the `dollar-shell/node` entry) change only the spawn mechanism.** In 1.2.0 the force-Node path swapped the _whole_ backend module, including the runtime-launch parameters (`currentExecPath`, `runFileArgs`, `cwd`). A forced child of Bun or Deno was therefore relaunched with Node's argument shape — e.g. `deno -A file` instead of `deno run -A file`, which Deno rejects with `error: V8 did not recognize flag '-A'`. The flag (and the `/node` entry) now override **only the spawn implementation** (`node:child_process`); `currentExecPath` / `runFileArgs` / `cwd` stay runtime-native, so the runtime that executes your scripts and how dollar-shell re-launches it are unchanged — a forced child of Bun/Deno is still `bun run …` / `deno run …`, never a bare `node`. The fix mirrors into both entries; `tests/test-force-node.js` now asserts the runtime-native launch shape. Docs were tightened to say "spawn mechanism only" across the README, `llms.txt` / `llms-full.txt`, [Cross-runtime notes](Cross-runtime-notes), and [Node streams](Node-streams).
+
+**Dev-dependency bump.** `tape-six` 1.10.0 → 1.10.1.
+
 ## 1.2.0 (2026-06-01)
 
 **New `dollar-shell/node` entry — the same API with Node streams.** `import … from 'dollar-shell/node'` gives the identical surface (`$`, `$$`, `$sh`, `shell`, helpers, `.from` / `.to` / `.through` / `.io`) but with **Node streams** instead of web streams: `stdin` is a `Writable`, `stdout` / `stderr` are `Readable`, and `asDuplex` / `.io` / `.through` return a Node **`Duplex`** — so a process drops straight into a `.pipe()` chain or `stream.pipeline()` with no Web↔Node adapter. It always uses the Node backend (its raw-streams variant, which skips `Readable/Writable.toWeb`), so on Bun and Deno it runs through their `node:child_process` compatibility layer. Implemented by extracting the shared `buildApi(backend)` builder into `src/build.js`, reused verbatim by both entries; types live in `src/node/index.d.ts`, which re-exports the stream-free half of `index.d.ts` and redefines only the stream-bearing types. New `./node` export. New wiki page: [Node streams](Node-streams).

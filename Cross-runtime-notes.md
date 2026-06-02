@@ -40,7 +40,9 @@ This is the only Web Streams divergence currently known. If you find another, pl
 
 ## Forcing the Node backend
 
-By default each runtime uses its own backend &mdash; `Deno.Command` on Deno, `Bun.spawn` on Bun, and `node:child_process` on Node. You can force **every** runtime to use the Node backend instead (so Bun and Deno run on their Node compatibility layer), which is handy to sidestep a runtime-specific quirk &mdash; for example, Bun intermittently drops the final chunk of a child process's piped output when it is read as a Web Stream, while the Node backend (consumed through Node streams) delivers it reliably.
+By default each runtime uses its own backend &mdash; `Deno.Command` on Deno, `Bun.spawn` on Bun, and `node:child_process` on Node. You can force **every** runtime to spawn through the Node backend instead (so Bun and Deno run `node:child_process` on their Node compatibility layer), which is handy to sidestep a runtime-specific quirk &mdash; for example, Bun intermittently drops the final chunk of a child process's piped output when it is read as a Web Stream, while the Node backend (consumed through Node streams) delivers it reliably.
+
+This swaps **only the spawn mechanism**. The runtime that executes your scripts and the way dollar-shell re-launches the current runtime (`currentExecPath` / `runFileArgs` / `cwd`) stay native &mdash; a forced child of Bun or Deno is still launched as `bun run …` / `deno run …`, never a bare `node`. It is the spawn backend that changes, not the runtime.
 
 ### `DSH_FORCE_NODE` environment variable (recommended)
 
