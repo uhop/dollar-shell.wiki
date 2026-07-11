@@ -1,0 +1,466 @@
+{
+  "v": 1,
+  "site": {
+    "name": "dollar-shell wiki",
+    "urlTemplate": "https://github.com/uhop/dollar-shell/wiki/{page}",
+    "fragments": true
+  },
+  "docs": [
+    {
+      "id": 0,
+      "page": "$$",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "",
+      "text": "The same as spawn(), but it returns a tag function that can be used as a template string. It parses the template string into an array of string arguments. Each inserted value is included as a separate argument if it was surrounded by whitespaces."
+    },
+    {
+      "id": 1,
+      "page": "$$",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "import {$$} from 'dollar-shell';"
+    },
+    {
+      "id": 2,
+      "page": "$$",
+      "title": "Usage",
+      "heading": "Docs",
+      "anchor": "docs",
+      "text": "The TypeScript declaration: type Backticks = (strings: TemplateStringsArray, ...args: unknown[]) => R; interface Dollar extends Backticks { (options: O): Dollar ; } declare const $$: Dollar ; SpawnOptions and Subprocess are the same as in spawn(). $$ supports two signatures: const sp1 = $$ls -l ${myFile}; // runs a command using the defaults const sp2 = $$(options)ls -l .; // runs a command with custom spawn options const $tag = $$(options); // returns a tag function const sp3 = $tagls -l .; // runs a command with custom spawn options In the example above the first use case is a plain tag function that spawns a process using the default spawn options. The second use case is a tag function with custom spawn options. The third use case is a preparing a custom tag function which defaults to some custom spawn options. This function is effectively a helper for spawn(). It parses the template string into an array of string arguments. Each inserted value is included as a separate argument if it was surrounded by whitespaces. It returns: If used as a tag function (the first use case), it returns a sub-process object. See spawn() for more details. If used to create a specialized tag function (the second use case), it returns a tag function that can be used as a template string."
+    },
+    {
+      "id": 3,
+      "page": "$",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "",
+      "text": "$ is a set of helper functions to run OS-specific commands and/or use them in stream pipelines. This function is similar to $$ but it uses different default spawn options related to streams and different (simpler) return values."
+    },
+    {
+      "id": 4,
+      "page": "$",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "import $ from 'dollar-shell'; // or: // import {$} from 'dollar-shell';"
+    },
+    {
+      "id": 5,
+      "page": "$",
+      "title": "Usage",
+      "heading": "Docs",
+      "anchor": "docs",
+      "text": "The TypeScript declaration: interface DollarResult { code: number | null; signal: string | null; killed: boolean; } interface DuplexPair { readable: ReadableStream ; writable: WritableStream ; } interface DollarImpl extends Dollar > { from: Dollar >; to: Dollar >; through: Dollar >; io: Dollar >; } declare const $: DollarImpl; Dollar is defined in $$. The API is: $ — all streams are ignored. It returns a promise that resolves to an object with the following properties: code — the exit code of the process. See spawn()'s exitCode above for more details. signal — the signal code of the process. See spawn()'s signalCode above for more details. killed — a boolean. It is true when the process has been killed and false otherwise. See spawn()'s killed above for more details. $.from — sets stdout to pipe and returns stdout of the process. It can be used to process the output. See spawn()'s stdout above for more details. $.to — sets stdin to pipe and returns stdin of the process. It can be used to pipe the input. See spawn()'s stdin above for more details. $.io AKA $.through — sets stdin and stdout to pipe and returns stdin and stdout of the process as a {readable, writable} pair. It can be used to create a pipeline where an external process can be used as a transform step. Just like $$ all $ functions support two signatures: they can be used as tag functions spawning processes with default spawn options, or they can take an options object and produce a tag function. When $ function is used to update defaults it still copies its own properties to the new object unchanged: const $custom = $({stdout: 'inherit', stderr: 'inherit'}); const result = await $customls -l .; typeof $custom.from === 'function'; typeof $custom.to === 'function'; typeof $custom.through === 'function'; typeof $custom.io === 'function';my-util --foo --bar ${'b a z'}"
+    },
+    {
+      "id": 6,
+      "page": "$",
+      "title": "Usage",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "A pipeline from ls -l to grep LICENSE to wc to tee output.txt: import $ from 'dollar-shell'; import chain from 'stream-chain'; chain([ $.fromls -l ., $.iogrep LICENSE, $.iowc, $.to({stdout: 'inherit'})tee output.txt ]); A combined pipeline: import $ from 'dollar-shell'; import chain from 'stream-chain'; import lines from 'stream-json/utils/lines.js'; chain([ $.fromls -l ., new TextDecoderStream(), lines(), line => console.log(line) ]); Just run a command with default spawn options: import $ from 'dollar-shell'; const result = await $my-util --foo --bar ${'b a z'}; if (result.code || result.signal) { console.error( 'Process exited with code', result.code, 'or signal', result.signal ); } if (result.killed) { console.error('Process was killed'); }"
+    },
+    {
+      "id": 7,
+      "page": "$sh",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "",
+      "text": "$sh is a set of helper functions to run shell-specific commands and/or use them in stream pipelines. This function mirrors $ but runs the command with a shell."
+    },
+    {
+      "id": 8,
+      "page": "$sh",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "import {$sh} from 'dollar-shell';"
+    },
+    {
+      "id": 9,
+      "page": "$sh",
+      "title": "Usage",
+      "heading": "Docs",
+      "anchor": "docs",
+      "text": "The TypeScript declaration: interface ShellImpl extends Dollar , ShellOptions { from: Dollar , ShellOptions>; to: Dollar , ShellOptions>; through: Dollar , ShellOptions>; io: Dollar , ShellOptions>; } declare const $sh: ShellImpl; The definition for ShellOptions can be found in shell(). The definition for Dollar can be found in $$. The rest is identical to $: $sh, $sh.from, $sh.to and $sh.io/$sh.through."
+    },
+    {
+      "id": 10,
+      "page": "$sh",
+      "title": "Usage",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "You can run $ examples with $sh. It'll be less efficient but it'll work. Generally, it should be used for shell-specific tasks like running aliases or functions. Another possible use case is to use shell pipes in the command. This example runs bash function available only in the interactive mode: import {$sh} from 'dollar-shell'; // custom alias that prints stdout and runs an interactive shell const $p = $sh({shellArgs: ['-ic'], stdout: 'inherit'}); const result = await $pnvm ls; // prints to the console the result of the command await $pls -l . | grep LICENSE | wc; // prints to the console the result of the command"
+    },
+    {
+      "id": 11,
+      "page": "Cross-runtime-notes",
+      "title": "Cross-runtime notes",
+      "heading": "Cross-runtime notes",
+      "anchor": "cross-runtime-notes",
+      "text": "dollar-shell exposes the same Subprocess shape across Node, Bun, and Deno: stdin is a WritableStream, stdout and stderr are ReadableStreams. For everyday use the three runtimes are interchangeable. This page documents the small differences that do leak through, so you're not surprised by them. Note on freshness. The findings below were verified on 2026-05-04 against the runtime versions in CI at the time (Node 20/22/24/25, Bun via oven-sh/setup-bun@v2, Deno via denoland/setup-deno@v2 at v2.x). Web Streams support is actively progressing in all three runtimes, so the asymmetry below may shrink over time. If you hit a difference that contradicts this page, the page is wrong — please open an issue with your runtime version."
+    },
+    {
+      "id": 12,
+      "page": "Cross-runtime-notes",
+      "title": "Cross-runtime notes",
+      "heading": "What works the same on Node, Bun, and Deno",
+      "anchor": "what-works-the-same-on-node-bun-and-deno",
+      "text": "For sp.stdout / sp.stderr (the ReadableStream you get when options.stdout: 'pipe' / stderr: 'pipe'): for await (const chunk of sp.stdout) { ... } — Symbol.asyncIterator is present on all three. sp.stdout.getReader().read() — chunks come back as Uint8Array backed by a regular ArrayBuffer (not SharedArrayBuffer) on every runtime. sp.stdout.pipeTo(writableStream) — backpressure-honouring pipe to any WritableStream. sp.stdout.pipeThrough(transformStream) — chains through a TransformStream (e.g., TextDecoderStream). sp.stdout.tee() — returns two independent readers from the same source. sp.stdout.cancel() — cancels reading and propagates to the child process. The child sees a broken pipe (typical exit 17 ms after cancel(), exit code is platform-dependent — typically 1 on Unix from SIGPIPE). await new Response(sp.stdout).text() / .arrayBuffer() / .bytes() — the standard Response body convenience methods all work. For sp.stdin (the WritableStream you get when options.stdin: 'pipe'): sp.stdin.getWriter().write(chunk) — chunk may be Uint8Array / ArrayBuffer / string (any BufferSource). writer.close() — graceful close, child sees EOF on its stdin. writer.abort(reason) — abrupt close with an associated reason. The reason is preserved: await writer.closed rejects with the same reason value, and the child sees EOF and exits."
+    },
+    {
+      "id": 13,
+      "page": "Cross-runtime-notes",
+      "title": "Cross-runtime notes",
+      "heading": "The one place runtimes diverge: BYOB readers",
+      "anchor": "the-one-place-runtimes-diverge-byob-readers",
+      "text": "Bring-Your-Own-Buffer (BYOB) readers let advanced consumers pre-allocate a buffer and read into it without an intermediate copy. They are an optional optimization on top of the basic ReadableStream API, and only available on byte-stream ReadableStreams (those backed by a ReadableByteStreamController). Runtime sp.stdout.getReader({mode: 'byob'}) ------- ------------------------------------------------------------------------------------- Node ❌ Throws — Node's Readable.toWeb() produces a regular (non-byte) ReadableStream. Bun ❌ Throws — Bun's subprocess.stdout is also a regular ReadableStream. Deno ✅ Works — Deno.Command(...).spawn().stdout is a byte-stream ReadableStream. If you write code that uses getReader({mode: 'byob'}) and intends to be cross-runtime, avoid relying on it — feature-detect with try / catch around getReader({mode: 'byob'}) and fall back to the default reader when it throws. For the overwhelming majority of use cases (stream consumption, pipelines, tee, pipeTo, Response(...).text()), the default reader is what you want anyway. This is the only Web Streams divergence currently known. If you find another, please open an issue."
+    },
+    {
+      "id": 14,
+      "page": "Cross-runtime-notes",
+      "title": "Cross-runtime notes",
+      "heading": "Forcing the Node backend",
+      "anchor": "forcing-the-node-backend",
+      "text": "By default each runtime uses its own backend — Deno.Command on Deno, Bun.spawn on Bun, and node:childprocess on Node. You can force every runtime to spawn through the Node backend instead (so Bun and Deno run node:childprocess on their Node compatibility layer), which is handy to sidestep a runtime-specific quirk — for example, Bun intermittently drops the final chunk of a child process's piped output when it is read as a Web Stream, while the Node backend (consumed through Node streams) delivers it reliably. This swaps only the spawn mechanism. The runtime that executes your scripts and the way dollar-shell re-launches the current runtime (currentExecPath / runFileArgs / cwd) stay native — a forced child of Bun or Deno is still launched as bun run … / deno run …, never a bare node. It is the spawn backend that changes, not the runtime."
+    },
+    {
+      "id": 15,
+      "page": "Cross-runtime-notes",
+      "title": "Cross-runtime notes",
+      "heading": "DSH_FORCE_NODE environment variable (recommended)",
+      "anchor": "dsh_force_node-environment-variable-recommended",
+      "text": "Set DSHFORCENODE to any value except '', 0, or false: DSHFORCENODE=1 node app.js dollar-shell's env option defaults to process.env, so spawned child processes inherit the variable. The environment variable therefore forces the Node backend for the whole process tree — this process and every dollar-shell child it spawns. For a build script or a wrapper that shells out to other dollar-shell programs, that tree-wide consistency is usually what you want."
+    },
+    {
+      "id": 16,
+      "page": "Cross-runtime-notes",
+      "title": "Cross-runtime notes",
+      "heading": "globalThis.DSH_FORCE_NODE (force only this process)",
+      "anchor": "globalthisdsh_force_node-force-only-this-process",
+      "text": "If you want to force the backend for only the current process — without the variable leaking into the children it spawns — set the in-process flag instead. It is process-local and never crosses the spawn boundary: globalThis.DSHFORCENODE = true; const {$} = await import('dollar-shell'); // dynamic import: the flag must be set before the module loads await $bun run worker.js; // worker.js does NOT inherit the flag; its dollar-shell stays on Bun The backend is selected once, when the module is first imported, so the flag has to be set before the import — which means a dynamic import(), since a static import is evaluated before any of your code runs. (Setting process.env.DSHFORCENODE in-process and deleting it again after the import works too, but the globalThis flag is cleaner and, on Deno, needs no --allow-env.) Notes: Bun and Deno must support the node:childprocess / node:stream APIs the Node backend relies on — they do, through their Node compatibility layers. Process spawning still needs the usual permissions (e.g. Deno's --allow-run). On Deno, reading DSHFORCENODE requires --allow-env (the read is permission-guarded, so a plain import never prompts); writing process.env / Deno.env.set in-process also needs --allow-env, whereas the globalThis flag needs no permission. Forcing the Node backend on Deno also turns sp.stdout into a regular (non-byte) ReadableStream, so BYOB readers stop working there — the Node backend carries the same BYOB limitation as Node itself."
+    },
+    {
+      "id": 17,
+      "page": "Home",
+      "title": "dollar-shell",
+      "heading": "dollar-shell",
+      "anchor": "dollar-shell",
+      "text": "[![Node.js CI][node-ci-img]][node-ci-url] [![NPM version][npm-img]][npm-url] [npm-img]: https://img.shields.io/npm/v/dollar-shell.svg [npm-url]: https://npmjs.org/package/dollar-shell [node-ci-img]: https://github.com/uhop/dollar-shell/actions/workflows/tests.yml/badge.svg [node-ci-url]: https://github.com/uhop/dollar-shell/actions/workflows/tests.yml"
+    },
+    {
+      "id": 18,
+      "page": "Home",
+      "title": "dollar-shell",
+      "heading": "About",
+      "anchor": "about",
+      "text": "The dollar-shell is a micro-library for running shell commands and using them in streams with ease in Node, Deno, Bun. It is a tiny, simple, no dependency package with TypeScript typings. All streams are created using web streams. See Cross-runtime notes for the small ways Node, Bun, and Deno differ in practice. The dollar-shell package can be used together with stream-chain and stream-json to create efficient pipelines."
+    },
+    {
+      "id": 19,
+      "page": "Home",
+      "title": "dollar-shell",
+      "heading": "Installation",
+      "anchor": "installation",
+      "text": "npm i --save dollar-shell"
+    },
+    {
+      "id": 20,
+      "page": "Home",
+      "title": "dollar-shell",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "import {$, $sh} from 'dollar-shell';"
+    },
+    {
+      "id": 21,
+      "page": "Home",
+      "title": "dollar-shell",
+      "heading": "Search",
+      "anchor": "search",
+      "text": "🔍 Search this wiki — ranked, deep-linked search via wiki-search; install the bookmarklet to search in place. Fallback: GitHub wiki search."
+    },
+    {
+      "id": 22,
+      "page": "Home",
+      "title": "dollar-shell",
+      "heading": "Documentation",
+      "anchor": "documentation",
+      "text": "The package exports the following names: $ — spawns a process using a template string. It includes the following helpers, which all spawn a process using a template string: $.from — returns its stdout as a source stream. $.to — returns its stdin as a sink stream. $.io AKA $.through — returns a readable/writeable pair, which can be used as a transformation step in a pipeline. $sh — spawns a shell process using a template string. It includes the following helpers, which all spawn a shell process using a template string: $sh.from — returns its stdout as a source stream. $sh.to — returns its stdin as a sink stream. $sh.io AKA $sh.through — returns a readable/writeable pair, which can be used as a transformation step in a pipeline. spawn() — spawns a process with advanced ways to configure and control it. $$ — spawns a process using a template string based on spawn(). shell AKA sh — a helper to spawn a shell command using a template string. Various internal utilities: Template string helpers: - raw() - winCmdEscape() Platform detection: - isWindows spawn() and shell helpers: - cwd() - currentExecPath() - runFileArgs - shellEscape() - currentShellPath() Shell command builders: - buildShellCommand() $ is used as the default export. For Node streams instead of web streams, import from dollar-shell/node — the same API with Node Readable/Writable on stdin/stdout/stderr. See Release notes for the version history."
+    },
+    {
+      "id": 23,
+      "page": "Home",
+      "title": "dollar-shell",
+      "heading": "For AI Agents",
+      "anchor": "for-ai-agents",
+      "text": "This package includes files to help AI coding agents and LLMs find, understand, and use it: AGENTS.md: Project conventions, architecture, commands, and coding guidelines CLAUDE.md: Claude Code instructions (redirects to AGENTS.md) CONTRIBUTING.md: Contribution guidelines for humans and AI agents llms.txt: Concise overview following the llms.txt standard llms-full.txt: Self-contained complete API reference llms.txt and llms-full.txt ship inside the npm package so AI tools can read them straight from nodemodules. AGENTS.md and CLAUDE.md are authoring-side docs kept in the repository."
+    },
+    {
+      "id": 24,
+      "page": "Node-streams",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "",
+      "text": "A Node-streams facade for dollar-shell. It exposes the same API as the main entry, except the standard streams are Node streams instead of web streams. Reach for it when you want to pipe a process straight into Node's ecosystem (fs, zlib, readline, …) without a web↔Node adapter, or to skip the web-stream conversion entirely."
+    },
+    {
+      "id": 25,
+      "page": "Node-streams",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "import {$, $$, $sh, shell, sh, spawn} from 'dollar-shell/node'; $ is the default export, so import $ from 'dollar-shell/node' works too. The entry always spawns through the Node backend (node:childprocess). On Bun and Deno it runs through their Node compatibility layer, so it works there as well — process spawning still needs the usual permissions (e.g., Deno's --allow-run). Only the spawn mechanism is Node's: the runtime that executes your scripts and how dollar-shell re-launches it stay native (a child of Bun/Deno is still bun run … / deno run …), exactly as with the DSHFORCENODE flag."
+    },
+    {
+      "id": 26,
+      "page": "Node-streams",
+      "title": "Usage",
+      "heading": "Docs",
+      "anchor": "docs",
+      "text": "Everything is identical to the main dollar-shell API — $, $$, $sh, shell / sh, spawn(), and all the utilities — with $/$$/$sh/shell carrying the same .from, .to, .through/.io helpers. The single difference is the stream type on the sub-process object: import type {Readable, Writable, Duplex} from 'node:stream'; interface Subprocess { readonly command: string[]; readonly options: SpawnOptions | undefined; readonly exited: Promise ; readonly finished: boolean; readonly killed: boolean; readonly exitCode: number | null; readonly signalCode: string | null; readonly stdin: Writable | null; // a Node Writable (was a WritableStream) readonly stdout: Readable | null; // a Node Readable (was a ReadableStream) readonly stderr: Readable | null; // a Node Readable (was a ReadableStream) readonly asDuplex: Duplex; kill(): void; } Correspondingly, $.from / $sh.from return a Node Readable, $.to / $sh.to return a Node Writable, and $.io/$.through (and the $sh equivalents) return a Node Duplex — so a process drops straight into a .pipe() chain or stream.pipeline() as a transform step. (On the main, web-streams entry these return a {readable, writable} pair, the shape ReadableStream.pipeThrough() consumes.) SpawnOptions, ShellOptions, DollarResult, and the rest of the non-stream types are exactly the same as the main entry. The TypeScript declarations live in src/node/index.d.ts."
+    },
+    {
+      "id": 27,
+      "page": "Node-streams",
+      "title": "Usage",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import {spawn} from 'dollar-shell/node'; import {createWriteStream} from 'node:fs'; // Pipe a process straight into a file with Node streams — no adapter. const sp = spawn(['ls', '-l'], {stdout: 'pipe'}); sp.stdout.pipe(createWriteStream('listing.txt')); await sp.exited; import {$} from 'dollar-shell/node'; // $.from is a Node Readable here. const lines = $.fromls -l; lines.setEncoding('utf8'); for await (const chunk of lines) process.stdout.write(chunk); import {$} from 'dollar-shell/node'; import {pipeline} from 'node:stream/promises'; import {createReadStream, createWriteStream} from 'node:fs'; // $.io is a Node Duplex, so it slots into a pipeline as a transform step. await pipeline( createReadStream('in.txt'), $.iogrep error, createWriteStream('out.txt') );"
+    },
+    {
+      "id": 28,
+      "page": "Node-streams",
+      "title": "Usage",
+      "heading": "See also",
+      "anchor": "see-also",
+      "text": "Cross-runtime notes — how Node, Bun, and Deno differ, and the related DSHFORCENODE flag, which forces the Node backend but keeps the web-streams API. (This page is the other half: always Node backend, Node streams.)"
+    },
+    {
+      "id": 29,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "Release notes",
+      "anchor": "release-notes",
+      "text": "This is the long-form release history for dollar-shell. The README carries a short summary of the most memorable items per release; this page goes into the detail that doesn't fit there — internal changes, calibration notes, related wiki / repository changes, and credits."
+    },
+    {
+      "id": 30,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "1.2.1 (2026-06-01)",
+      "anchor": "121-2026-06-01",
+      "text": "Bugfix: DSHFORCENODE (and the dollar-shell/node entry) change only the spawn mechanism. In 1.2.0 the force-Node path swapped the whole backend module, including the runtime-launch parameters (currentExecPath, runFileArgs, cwd). A forced child of Bun or Deno was therefore relaunched with Node's argument shape — e.g. deno -A file instead of deno run -A file, which Deno rejects with error: V8 did not recognize flag '-A'. The flag (and the /node entry) now override only the spawn implementation (node:childprocess); currentExecPath / runFileArgs / cwd stay runtime-native, so the runtime that executes your scripts and how dollar-shell re-launches it are unchanged — a forced child of Bun/Deno is still bun run … / deno run …, never a bare node. The fix mirrors into both entries; tests/test-force-node.js now asserts the runtime-native launch shape. Docs were tightened to say \"spawn mechanism only\" across the README, llms.txt / llms-full.txt, Cross-runtime notes, and Node streams. Dev-dependency bump. tape-six 1.10.0 → 1.10.1."
+    },
+    {
+      "id": 31,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "1.2.0 (2026-06-01)",
+      "anchor": "120-2026-06-01",
+      "text": "New dollar-shell/node entry — the same API with Node streams. import … from 'dollar-shell/node' gives the identical surface ($, $$, $sh, shell, helpers, .from / .to / .through / .io) but with Node streams instead of web streams: stdin is a Writable, stdout / stderr are Readable, and asDuplex / .io / .through return a Node Duplex — so a process drops straight into a .pipe() chain or stream.pipeline() with no Web↔Node adapter. It always uses the Node backend (its raw-streams variant, which skips Readable/Writable.toWeb), so on Bun and Deno it runs through their node:childprocess compatibility layer. Implemented by extracting the shared buildApi(backend) builder into src/build.js, reused verbatim by both entries; types live in src/node/index.d.ts, which re-exports the stream-free half of index.d.ts and redefines only the stream-bearing types. New ./node export. New wiki page: Node streams. DSHFORCENODE — force the Node backend on any runtime. Set the DSHFORCENODE environment variable (e.g. DSHFORCENODE=1) to make Bun and Deno use the Node backend (still web streams) instead of their native one — handy to sidestep a runtime-specific quirk such as Bun intermittently dropping the final chunk of a child's piped Web-Stream output. Because spawned children inherit process.env by default, the variable forces the whole process tree; to force only the current process, set globalThis.DSHFORCENODE before a dynamic import() (process-local, and on Deno it needs no --allow-env). The env read is permission-guarded on Deno so a plain import never prompts. Documented in the new \"Forcing the Node backend\" section of Cross-runtime notes. Fleet-convention housekeeping. Tightened the exports map (the . entry is a bare path now that the @ts-self-types directive carries the types), trimmed the npm tarball to the consumer-facing set (src, LICENSE, README.md, llms.txt, llms-full.txt — authoring-side docs like AGENTS.md / CLAUDE.md / CONTRIBUTING.md no longer ship), added engines.node: \">=22\", and switched the doc / rules-file import examples to the all-named form. No runtime behavior change. Dev-dependency bumps. @types/bun 1.3.13 → 1.3.14, @types/deno 2.5.0 → 2.7.0, @types/node 25.6.0 → 25.9.1, tape-six 1.9.0 → 1.10.0."
+    },
+    {
+      "id": 32,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "1.1.14 (2026-05-04)",
+      "anchor": "1114-2026-05-04",
+      "text": "Fixed Bun stdin abort propagation. Previously, calling writer.abort(reason) on a stdin WritableStream returned by spawn(...) on Bun would silently drop the abort signal — Bun's FileSink (the underlying stdin object on Bun) has no .abort method matching the Web Streams UnderlyingSink shape. The previous code also relied on an undocumented runtime .close alias of FileSink.end() for the graceful close path. This release replaces the direct new WritableStream(fileSink) construction with a small adapter that delegates to FileSink's documented API only (.write, .end). Aborts now propagate: the child process sees EOF on its stdin and exits, and await writer.closed rejects with the original abort reason. Verified empirically across Node, Bun, and Deno — all three converge on identical observable behavior. See tests/test-subprocess.js § \"spawn: stdin abort closes child cleanly\" for the regression test. Added js-check tooling for .js source linting. Two-tsconfig pattern: tsconfig.json stays strict for .d.ts validation; new tsconfig.check.json runs checkJs + noUnusedLocals + noUnusedParameters against src//.js. The initial run surfaced one real bug — the Bun FileSink mismatch above — plus 21 noise items resolved with narrow JSDoc casts (zero runtime change). New npm run js-check script wired into CI as a step alongside ts-check. Cross-runtime ambient globals (Deno, Bun) are resolved by adding @types/node, @types/bun, and @types/deno to devDependencies and listing all three in tsconfig.check.json's types: [...] array — they coexist with each other cleanly. Bun + Deno wired into CI across Linux, macOS, and Windows. .github/workflows/tests.yml restructured into three parallel jobs (test-node, test-bun, test-deno) using oven-sh/setup-bun@v2 and denoland/setup-deno@v2. Each matrix has fail-fast: false so failures are reported per cell. All cells passed on the first run, including Windows-Bun and Windows-Deno (previously untested by anyone). Documented cross-runtime Web Streams parity. New wiki page Cross-runtime notes records what's identical across Node + Bun + Deno (for await, getReader, pipeTo, pipeThrough, tee, cancel, Response(...).text(), chunk shape Uint8Array/ArrayBuffer, cancel propagating to the child process within 17ms) and the one currently-known divergence: getReader({mode: 'byob'}) works only on Deno, because Node's Readable.toWeb() and Bun's subprocess.stdout produce regular (non-byte) ReadableStreams. The page is dated so future readers know how stale the finding is — runtime Web Streams support is actively progressing in all three. Dev-dependency bumps. typescript 5.9.3 → 6.0.3, tape-six 1.7.12 → 1.9.0, prettier 3.8.1 → 3.8.3. New devDeps: @types/node@^25.6.0, @types/bun@^1.3.13, @types/deno@^2.5.0 (all required for js-check to resolve cross-runtime types)."
+    },
+    {
+      "id": 33,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "Earlier releases",
+      "anchor": "earlier-releases",
+      "text": "These are reproduced from the README at the time of writing — the long-form convention starts with 1.1.14. 1.1.13 (2026-03-15) — Updated dev dependencies. 1.1.12 (2026-03-08) — Consolidated TypeScript tests into tests/, removed ts-check/, added CJS test, improved test coverage and documentation. 1.1.11 (2026-03-04) — Updated dev dependencies. 1.1.10 (2026-02-27) — Fixed a bug with options chaining for attached functions, fixed Bun spawn on invalid commands, Windows-compatible tests, updated dev dependencies. 1.1.9 (2026-02-19) — Updated dev dependencies, cleaned up docs, added info for AI agents. 1.1.8 (2026-02-07) — Updated dev dependencies. 1.1.7 (2026-01-27) — Updated dev dependencies. 1.1.6 (2026-01-27) — Updated dev dependencies. 1.1.5 (2026-01-24) — Updated dev dependencies. 1.1.4 (2026-01-24) — Updated dev dependencies. 1.1.3 (2026-01-23) — Updated dev dependencies. 1.1.2 (2026-01-23) — Updated dev dependencies. 1.1.1 (2026-01-19) — Updated dev dependencies. 1.1.0 — Added asDuplex to the sub-process object. 1.0.5 (2024-09-25) — Updated dev dependencies. 1.0.4 (2024-09-23) — Fixed raw() for spawn commands. 1.0.3 (2024-09-06) — Added TSDoc comments, improved docs, fixed typos, added the missing copying of properties. 1.0.2 (2024-09-05) — Technical release: fixed references in the package file. 1.0.1 (2024-09-05) — Technical release: more tests, better documentation. 1.0.0 (2024-09-05) — The initial release."
+    },
+    {
+      "id": 34,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "",
+      "text": "This page documents miscellaneous utilities that are used by the dollar-shell package. In most cases they are used in the dollar-shell package itself and unlikely to be used elsewhere."
+    },
+    {
+      "id": 35,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "import { isWindows, cwd, currentExecPath, runFileArgs, shellEscape, currentShellPath, buildShellCommand } from 'dollar-shell';"
+    },
+    {
+      "id": 36,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "Docs",
+      "anchor": "docs",
+      "text": "The TypeScript declaration: declare const isWindows: boolean; declare function cwd(): string; declare function currentExecPath(): string; declare const runFileArgs: string[]; interface ShellEscapeOptions { shellPath?: string; } declare function shellEscape( s: {toString(): string}, options?: ShellEscapeOptions ): string; declare function currentShellPath(): string; declare function buildShellCommand( shell: string | undefined, args: string[] | undefined, command: string ): string[];"
+    },
+    {
+      "id": 37,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "isWindows",
+      "anchor": "iswindows",
+      "text": "This boolean constant is true if the current platform is Windows and false otherwise."
+    },
+    {
+      "id": 38,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "cwd()",
+      "anchor": "cwd",
+      "text": "This function returns the current working directory as a string in a platform-agnostic way."
+    },
+    {
+      "id": 39,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "currentExecPath()",
+      "anchor": "currentexecpath",
+      "text": "This function returns the current executable path as a string in a platform-agnostic way. It returns the path of the current JS/TS runtime: Node, Deno or Bun. It can be used to run a JavaScript/TypeScript file."
+    },
+    {
+      "id": 40,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "runFileArgs",
+      "anchor": "runfileargs",
+      "text": "This array of strings contains the arguments passed to the current JS/TS interpreter by default. Current values: Runtime Value ------- --------- Node [] Deno ['run'] Bun ['run'] Notes: usually Deno requires that permissions were explicitly granted. It is done with various flags, such as --allow-read, --allow-write, etc. While it is possible to specify -A or --allow-all on the command line, it is not recommended, so it is not included here. Make sure to check the documentation of the runtime you are using and specify proper flags."
+    },
+    {
+      "id": 41,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "shellEscape(value, options)",
+      "anchor": "shellescapevalue-options",
+      "text": "This function escapes the given value (converted to a string) for the current shell. It takes an object with an optional shellPath property that specifies the shell to use. If not specified, the current shell is used (see currentShellPath() below). shellEscape() returns the escaped value as a string. On Unix-like systems it escapes strings using single quotes. On Windows if cmd.exe is detected, it escapes arguments using rules described in How-to: Escape Characters, Delimiters and Quotes at the Windows command line. Other shells are not escaped and should be escaped manually."
+    },
+    {
+      "id": 42,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "currentShellPath()",
+      "anchor": "currentshellpath",
+      "text": "This function returns the path of the current shell executable as a string in a platform-agnostic way. On Unix-like systems it returns the value of the SHELL environment variable. If it is not set, it returns /bin/sh or /system/bin/sh on Android. On Windows it returns the value of the ComSpec environment variable. If it is not set, it returns cmd.exe."
+    },
+    {
+      "id": 43,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "buildShellCommand(shell, args, command)",
+      "anchor": "buildshellcommandshell-args-command",
+      "text": "This function builds a shell command from the given shell, args and command: shell is the path to the shell executable as a string or undefined. Defaults to currentShellPath(). args is an array of strings or undefined. Defaults to shell-specific arguments described below. command is the shell command as a string. args defaults to: ['-c'] on Unix-like systems. ['/d', '/s', '/c'] on Windows for cmd.exe. ['-c'] on Windows for pwsh.exe/powershell.exe. If '-e' is passed instead, the command will be base64-encoded to side-step escape rules. buildShellCommand() returns an array of strings that can be passed to the spawn() function."
+    },
+    {
+      "id": 44,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "raw(value)",
+      "anchor": "rawvalue",
+      "text": "This function is used by to bypass the default shell escaping rules and pass the value as is in template strings: import {$sh, raw} from 'dollar-shell'; const $cmd = $sh({stdout: 'inherit', stderr: 'inherit'}); await $cmdecho ${raw('\"hello\"')};"
+    },
+    {
+      "id": 45,
+      "page": "Utilities",
+      "title": "Usage",
+      "heading": "winCmdEscape(value)",
+      "anchor": "wincmdescapevalue",
+      "text": "This function is used by to escape the given value for Windows cmd.exe. Internally Windows keeps arguments as a string and it is up to individual applications to interpret/parse it. In some cases the default shell escaping rules are not enough, so this function can be used to escape it differently: import {$sh, winCmdEscape} from 'dollar-shell'; const $cmd = $sh({stdout: 'inherit', stderr: 'inherit'}); await $cmdecho ${winCmdEscape('\"hello\"')}; Backgrounders: cmd.exe: How-to: Escape Characters, Delimiters and Quotes at the Windows command line PowerShell: How-to: Escape characters, Delimiters and Quotes"
+    },
+    {
+      "id": 46,
+      "page": "sh",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "",
+      "text": "sh is an alias of shell."
+    },
+    {
+      "id": 47,
+      "page": "sh",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "import {sh} from 'dollar-shell';"
+    },
+    {
+      "id": 48,
+      "page": "sh",
+      "title": "Usage",
+      "heading": "Docs",
+      "anchor": "docs",
+      "text": "See shell for more information."
+    },
+    {
+      "id": 49,
+      "page": "shell",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "",
+      "text": "shell AKA sh is similar to $$ but it executes the command in the shell."
+    },
+    {
+      "id": 50,
+      "page": "shell",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "import {shell} from 'dollar-shell';"
+    },
+    {
+      "id": 51,
+      "page": "shell",
+      "title": "Usage",
+      "heading": "Docs",
+      "anchor": "docs",
+      "text": "The TypeScript declaration: interface ShellOptions extends SpawnOptions { shellPath?: string; shellArgs?: string[]; } declare const shell: Dollar ; declare const sh = shell; The definition for SpawnOptions can be found in spawn(). The definition for Dollar can be found in $. shell AKA sh takes an options object that extends the spawn options (see spawn()) with the following properties: shellPath — the path to the shell. On Unix-like systems it defaults to the value of the SHELL environment variable if specified. Otherwise it is '/bin/sh' or '/system/bin/sh' on Android. On Windows it defaults to the value of the ComSpec environment variable if specified. Otherwise it is cmd.exe. shellArgs — an array of strings that are passed to the shell as arguments. On Unix-like systems it defaults to ['-c']. On Windows it defaults to ['/d', '/s', '/c'] for cmd.exe or ['-c'] for pwsh.exe or powershell.exe. It returns a Subprocess object as defined by spawn()."
+    },
+    {
+      "id": 52,
+      "page": "shell",
+      "title": "Usage",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "You can run $$ examples with shell. It'll be less efficient but it'll work. Generally, it should be used for shell-specific tasks like running aliases or functions. Another possible use case is to use shell pipes in the command. import {sh} from 'dollar-shell'; const sp = shsleep 5; await new Promise(resolve => setTimeout(resolve, 1000)); sp.kill(); await sp.exited; sp.finished === true; sp.killed === true; await $sh({stdout: 'inherit'})echo hello; sleep 3; echo world;"
+    },
+    {
+      "id": 53,
+      "page": "spawn",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "",
+      "text": "Spawn a process with advanced ways to configure and control it."
+    },
+    {
+      "id": 54,
+      "page": "spawn",
+      "title": "Usage",
+      "heading": "Usage",
+      "anchor": "usage",
+      "text": "import {spawn} from 'dollar-shell';"
+    },
+    {
+      "id": 55,
+      "page": "spawn",
+      "title": "Usage",
+      "heading": "Docs",
+      "anchor": "docs",
+      "text": "The TypeScript declaration: type SpawnStreamState = 'pipe' | 'ignore' | 'inherit' | 'piped' | null; interface SpawnOptions { cwd?: string; env?: {[key: string]: string | undefined}; stdin?: SpawnStreamState; stdout?: SpawnStreamState; stderr?: SpawnStreamState; } interface Subprocess { readonly command: string[]; readonly options: SpawnOptions | undefined; readonly exited: Promise ; readonly finished: boolean; readonly killed: boolean; readonly exitCode: number | null; readonly signalCode: string | null; readonly stdin: WritableStream | null; readonly stdout: ReadableStream | null; readonly stderr: ReadableStream | null; readonly asDuplex: DuplexPair ; kill(): void; } declare function spawn(command: string[], options?: SpawnOptions): Subprocess; DuplexPair is defined in $. Arguments: command — an array of strings. The first element is the command to run. The rest are its arguments. options — an optional object with options to configure the process: cwd — the optional current working directory as a string. Defaults to process.cwd(). env — the optional environment variables as an object (key-value pairs). Defaults to process.env. stdin — the optional source stream state. Defaults to null. stdout — the optional destination stream state. Defaults to null. stderr — the optional destination stream state. Defaults to null. stdin, stdout and stderr can be a string (one of 'inherit', 'ignore', 'pipe' or 'piped') or null. The latter is equivalent to 'ignore'. 'piped' is an alias of 'pipe': 'inherit' — inherit streams from the parent process. For output steams (stdout and stderr), it means that they will be piped to the same target, e.g., the console. 'ignore' — the stream is ignored. 'pipe' — the stream is available for reading or writing. Returns a sub-process object with the following properties: command — the command that was run as an array of strings. options — the options that were passed to spawn(). exited — a promise that resolves to the exit code of the process. It is used to wait for the process to exit. finished — a boolean. It is true when the process has finished and false otherwise. killed — a boolean. It is true when the process has been killed and false otherwise. exitCode — the exit code of the process as a number. It is null if the process hasn't exited yet. signalCode — the signal code of the process as a string. It is null if the process hasn't exited yet. stdin — the source stream of the process if options.stdin was 'pipe'. It is null otherwise. stdout — the destination stream of the process if options.stdout was 'pipe'. It is null otherwise. stderr — the destination stream of the process if options.stderr was 'pipe'. It is null otherwise. asDuplex — returns a duplex stream that can be used to pipe the input and output. It is defined as {readable: this.stdout, writable: this.stdin}. kill() — kills the process. killed will be true as soon as the process has been killed. It can be used to pipe the input and output. See spawn()'s stdin and stdout above for more details. Important: all streams are exposed as web streams. For the (small) ways Node, Bun, and Deno differ — notably BYOB reader support — see Cross-runtime notes."
+    },
+    {
+      "id": 56,
+      "page": "spawn",
+      "title": "Usage",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import {spawn} from 'dollar-shell'; const sp = spawn(['sleep', '5']); await new Promise(resolve => setTimeout(resolve, 1000)); sp.kill(); await sp.exited; sp.finished === true; sp.killed === true;"
+    }
+  ]
+}

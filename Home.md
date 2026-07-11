@@ -1,6 +1,6 @@
 <!-- markdownlint-disable single-title -->
 
-# Dashboard
+# dollar-shell
 
 [![Node.js CI][node-ci-img]][node-ci-url]
 [![NPM version][npm-img]][npm-url]
@@ -31,7 +31,11 @@ npm i --save dollar-shell
 import {$, $sh} from 'dollar-shell';
 ```
 
-# Docs
+# Search
+
+&#128269; **[Search this wiki](https://uhop.github.io/wiki-search/app/?wiki=uhop/dollar-shell)** &mdash; ranked, deep-linked search via [wiki-search](https://github.com/uhop/wiki-search); [install the bookmarklet](https://uhop.github.io/wiki-search/) to search in place. Fallback: [GitHub wiki search](https://github.com/search?q=repo%3Auhop%2Fdollar-shell&type=wikis).
+
+# Documentation
 
 The package exports the following names:
 
@@ -64,6 +68,8 @@ The package exports the following names:
 `$` is used as the default export.
 
 For **Node streams** instead of web streams, import from [`dollar-shell/node`](./Node-streams) — the same API with Node `Readable`/`Writable` on `stdin`/`stdout`/`stderr`.
+
+See [Release notes](./Release-notes) for the version history.
 
 # For AI Agents
 
