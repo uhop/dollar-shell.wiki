@@ -21,6 +21,7 @@ interface SpawnOptions {
   stdin?: SpawnStreamState;
   stdout?: SpawnStreamState;
   stderr?: SpawnStreamState;
+  signal?: AbortSignal;
 }
 
 interface Subprocess<R = any> {
@@ -52,6 +53,10 @@ Arguments:
   - `stdin` &mdash; the optional source stream state. Defaults to `null`.
   - `stdout` &mdash; the optional destination stream state. Defaults to `null`.
   - `stderr` &mdash; the optional destination stream state. Defaults to `null`.
+  - `signal` &mdash; an optional `AbortSignal`. When it aborts, the subprocess is killed (`kill()`)
+    and its `killed` flag is set. An already-aborted signal kills the process right after it is
+    spawned. The option is honored by every function that spawns: `spawn()`, [`$$`](./$$), [`$`](./$),
+    [`$sh`](./$sh), [`shell`](./shell), [`capture`](./capture) and the `.from`/`.to`/`.io` tags.
 
 `stdin`, `stdout` and `stderr` can be a string (one of `'inherit'`, `'ignore'`, `'pipe'` or `'piped'`)
 or `null`. The latter is equivalent to `'ignore'`. `'piped'` is an alias of `'pipe'`:

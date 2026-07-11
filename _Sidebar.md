@@ -12,10 +12,12 @@
 - [$$]($$)
 - [$sh]($sh)
 - [shell](shell)
+- [capture](capture)
 
 **Spawning**
 
 - [spawn()](spawn)
+- [withTempDir()](withTempDir)
 - [Utilities](Utilities)
 
 **Guides**
