@@ -17,7 +17,6 @@
 **Spawning**
 
 - [spawn()](spawn)
-- [withTempDir()](withTempDir)
 - [Utilities](Utilities)
 
 **Guides**

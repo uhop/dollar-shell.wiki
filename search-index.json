@@ -188,7 +188,7 @@
       "title": "dollar-shell",
       "heading": "Documentation",
       "anchor": "documentation",
-      "text": "The package exports the following names: $ — spawns a process using a template string. It includes the following helpers, which all spawn a process using a template string: $.from — returns its stdout as a source stream. $.to — returns its stdin as a sink stream. $.io AKA $.through — returns a readable/writeable pair, which can be used as a transformation step in a pipeline. $sh — spawns a shell process using a template string. It includes the following helpers, which all spawn a shell process using a template string: $sh.from — returns its stdout as a source stream. $sh.to — returns its stdin as a sink stream. $sh.io AKA $sh.through — returns a readable/writeable pair, which can be used as a transformation step in a pipeline. spawn() — spawns a process with advanced ways to configure and control it. $$ — spawns a process using a template string based on spawn(). shell AKA sh — a helper to spawn a shell command using a template string. capture — spawns a process using a template string and collects its stdout/stderr as strings along with the exit status — the one-call scripting and testing primitive. withTempDir() — runs a function with a scoped temporary directory that is removed afterward, even on errors — the mktemp -d analog. Various internal utilities: Template string helpers: - raw() - winCmdEscape() Platform detection: - isWindows spawn() and shell helpers: - cwd() - currentExecPath() - runFileArgs - shellEscape() - currentShellPath() Shell command builders: - buildShellCommand() $ is used as the default export. For Node streams instead of web streams, import from dollar-shell/node — the same API with Node Readable/Writable on stdin/stdout/stderr. See Release notes for the version history."
+      "text": "The package exports the following names: $ — spawns a process using a template string. It includes the following helpers, which all spawn a process using a template string: $.from — returns its stdout as a source stream. $.to — returns its stdin as a sink stream. $.io AKA $.through — returns a readable/writeable pair, which can be used as a transformation step in a pipeline. $sh — spawns a shell process using a template string. It includes the following helpers, which all spawn a shell process using a template string: $sh.from — returns its stdout as a source stream. $sh.to — returns its stdin as a sink stream. $sh.io AKA $sh.through — returns a readable/writeable pair, which can be used as a transformation step in a pipeline. spawn() — spawns a process with advanced ways to configure and control it. $$ — spawns a process using a template string based on spawn(). shell AKA sh — a helper to spawn a shell command using a template string. capture — spawns a process using a template string and collects its stdout/stderr as strings along with the exit status — the one-call scripting and testing primitive. Various internal utilities: Template string helpers: - raw() - winCmdEscape() Platform detection: - isWindows spawn() and shell helpers: - cwd() - currentExecPath() - runFileArgs - shellEscape() - currentShellPath() Shell command builders: - buildShellCommand() $ is used as the default export. For Node streams instead of web streams, import from dollar-shell/node — the same API with Node Readable/Writable on stdin/stdout/stderr. See Release notes for the version history."
     },
     {
       "id": 23,
@@ -252,7 +252,7 @@
       "title": "Release notes",
       "heading": "1.3.0 (2026-07-11)",
       "anchor": "130-2026-07-11",
-      "text": "New capture tag — run a command and collect its outputs as strings. The one-call scripting and testing primitive (think shell backticks): await capturegit rev-parse HEAD resolves to {code, signal, killed, stdout, stderr} with stdout/stderr collected as UTF-8 strings (both forced to 'pipe'). The input option writes a string to the standard input and closes it. The env option is deliberately passed to spawn() unchanged — no merging with the parent environment (spread it yourself to extend). Available identically from dollar-shell/node. New wiki page: capture. New withTempDir() — scoped temporary directory. The mktemp -d analog: creates a directory with mkdtemp under the OS temp dir, runs your (possibly async) function with its absolute path, and removes the directory recursively afterward — even when the function throws. The function's error always wins over a cleanup error; a cleanup failure surfaces only on success, so nothing leaks silently either way. Takes an optional {prefix} (default 'dsh-'). Cross-runtime via node:fs/promises. New wiki page: withTempDir. New signal spawn option — kill the subprocess on abort. Every spawning function (spawn(), $, $$, $sh, shell, capture, and the .from/.to/.io tags) honors an AbortSignal: on abort the subprocess is killed (kill()) and its killed flag is set; an already-aborted signal kills the process right after it is spawned. Semantics are implemented once in the shared builder rather than delegated to the runtimes' native signal options, which behave differently on each runtime — so the behavior is uniform on Node, Bun, and Deno. Handy for test harnesses: pass a test timeout signal and children die with the test, no orphan processes. Internal. Fleet-standards audit (retired AI-rules mirrors removed, wiki sidebar + search added, license clause in CONTRIBUTING.md, named-export mirrors in the tag factories); dev dependencies swept to current, crossing the TypeScript 6→7 and @types/node 25→26 majors; the test suite grew from 69 tests / 187 asserts to 88 / 221."
+      "text": "New capture tag — run a command and collect its outputs as strings. The one-call scripting and testing primitive (think shell backticks): await capturegit rev-parse HEAD resolves to {code, signal, killed, stdout, stderr} with stdout/stderr collected as UTF-8 strings (both forced to 'pipe'). The input option writes a string to the standard input and closes it. The env option is deliberately passed to spawn() unchanged — no merging with the parent environment (spread it yourself to extend). Available identically from dollar-shell/node. New wiki page: capture. New signal spawn option — kill the subprocess on abort. Every spawning function (spawn(), $, $$, $sh, shell, capture, and the .from/.to/.io tags) honors an AbortSignal: on abort the subprocess is killed (kill()) and its killed flag is set; an already-aborted signal kills the process right after it is spawned. Semantics are implemented once in the shared builder rather than delegated to the runtimes' native signal options, which behave differently on each runtime — so the behavior is uniform on Node, Bun, and Deno. Handy for test harnesses: pass a test timeout signal and children die with the test, no orphan processes. Internal. Fleet-standards audit (retired AI-rules mirrors removed, wiki sidebar + search added, license clause in CONTRIBUTING.md, named-export mirrors in the tag factories); dev dependencies swept to current, crossing the TypeScript 6→7 and @types/node 25→26 majors; the test suite grew from 69 tests / 187 asserts to 84 / 214."
     },
     {
       "id": 31,
@@ -501,38 +501,6 @@
       "heading": "Examples",
       "anchor": "examples",
       "text": "import {spawn} from 'dollar-shell'; const sp = spawn(['sleep', '5']); await new Promise(resolve => setTimeout(resolve, 1000)); sp.kill(); await sp.exited; sp.finished === true; sp.killed === true;"
-    },
-    {
-      "id": 62,
-      "page": "withTempDir",
-      "title": "Usage",
-      "heading": "Usage",
-      "anchor": "",
-      "text": "withTempDir() runs a function with a freshly created temporary directory and removes the directory afterward (recursively), even when the function throws — the mktemp -d analog. It pairs naturally with the cwd spawn option: run commands inside a scratch directory that cleans itself up."
-    },
-    {
-      "id": 63,
-      "page": "withTempDir",
-      "title": "Usage",
-      "heading": "Usage",
-      "anchor": "usage",
-      "text": "import {withTempDir, $} from 'dollar-shell'; const result = await withTempDir(async dir => { await $({cwd: dir})tar xf ${archive}; // ... work inside dir ... return summary; }); // dir is gone here"
-    },
-    {
-      "id": 64,
-      "page": "withTempDir",
-      "title": "Usage",
-      "heading": "Docs",
-      "anchor": "docs",
-      "text": "The TypeScript declaration: interface TempDirOptions { prefix?: string; } declare function withTempDir ( fn: (dir: string) => T | Promise , options?: TempDirOptions ): Promise ; Arguments: fn — a (possibly async) function that receives the absolute path of the directory. Its result becomes the result of withTempDir(). options — an optional object: prefix — the prefix of the directory name. Defaults to 'dsh-'. Behavior: The directory is created with mkdtemp under the OS temporary directory. Cleanup is guaranteed: the directory is removed recursively in a finally block. When fn throws, its error propagates (a cleanup failure never masks it); when fn succeeds but cleanup fails, the cleanup error surfaces. Cross-runtime: implemented with node:fs/promises, which works on Node, Bun, and Deno (on Deno, creating the directory requires read/write permission for the temp dir at call time, not at import time)."
-    },
-    {
-      "id": 65,
-      "page": "withTempDir",
-      "title": "Usage",
-      "heading": "Examples",
-      "anchor": "examples",
-      "text": "import {withTempDir} from 'dollar-shell'; // the result of fn propagates const n = await withTempDir(async dir => 42); // 42 // errors propagate, the directory is still removed try { await withTempDir(dir => { throw new Error('boom'); }); } catch (error) { // error.message === 'boom' } // custom prefix await withTempDir( dir => { / .../dsh-build-XXXXXX / }, {prefix: 'dsh-build-'} );"
     }
   ]
 }

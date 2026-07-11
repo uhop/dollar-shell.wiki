@@ -51,7 +51,6 @@ The package exports the following names:
 - [`$$`](./$$) &mdash; spawns a process using a template string based on `spawn()`.
 - [shell](./shell) AKA `sh` &mdash; a helper to spawn a shell command using a template string.
 - [capture](./capture) &mdash; spawns a process using a template string and collects its `stdout`/`stderr` as strings along with the exit status &mdash; the one-call scripting and testing primitive.
-- [withTempDir()](./withTempDir) &mdash; runs a function with a scoped temporary directory that is removed afterward, even on errors &mdash; the `mktemp -d` analog.
 - Various internal utilities:
   - Template string helpers:
     - [raw()](./Utilities#rawvalue)
